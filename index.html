@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMIGAnTOMEK Download Center</title>
+  <style>
+    :root {
+      --bg1: #0a1221;
+      --bg2: #13233b;
+      --panel: #16273f;
+      --panel2: #1b2f4b;
+      --text: #eef4ff;
+      --muted: #b9c7da;
+      --gold: #e4c07b;
+      --gold2: #a97833;
+      --silver: #dfe8f3;
+      --silver2: #8da2bb;
+      --blue: #2d5f96;
+      --blue2: #1b3f66;
+      --line: rgba(228, 192, 123, 0.35);
+      --shadow: 0 12px 30px rgba(0,0,0,0.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(71,130,206,0.25), transparent 28%),
+        linear-gradient(180deg, var(--bg2), var(--bg1));
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 24px 18px 14px;
+    }
+
+    .brand {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--silver);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      margin: 0 0 8px;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .subtitle {
+      margin: 10px auto 0;
+      color: var(--muted);
+      max-width: 780px;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .divider {
+      height: 2px;
+      margin: 18px auto 0;
+      max-width: 860px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius: 999px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--panel2), var(--panel));
+      border: 1px solid rgba(223,232,243,0.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 16px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(228,192,123,0.18);
+    }
+
+    .panel-body {
+      padding: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #203753, #142438);
+      border: 1px solid rgba(223,232,243,0.12);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--silver);
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 64px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .btn-primary {
+      color: #162231;
+      background: linear-gradient(180deg, #ffe6ae, #d6a45a);
+      border: 1px solid #f5d69a;
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: linear-gradient(180deg, #2f629a, #1a3f67);
+      border: 1px solid #7da3cc;
+    }
+
+    .placeholder {
+      border: 1px dashed rgba(228,192,123,0.36);
+      border-radius: 16px;
+      padding: 18px;
+      background: rgba(10, 18, 33, 0.28);
+    }
+
+    .placeholder h3 {
+      margin: 0 0 8px;
+      color: var(--silver);
+      font-size: 18px;
+    }
+
+    .placeholder p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .support {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .support-text {
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 700px;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--gold);
+      font-size: 13px;
+      margin-top: 26px;
+      letter-spacing: 0.8px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .brand { font-size: 28px; }
+      .title { font-size: 19px; }
+      .card-desc { min-height: auto; }
+      .support { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1 class="brand">AMIGAnTOMEK</h1>
+      <h2 class="title">Download Center</h2>
+      <p class="subtitle">
+        Oficjalne centrum pobierania zatwierdzonych publicznych aplikacji i plików projektu AMIGAnTOMEK.
+        Kod źródłowy może pozostawać prywatny — tutaj publikowane są wyłącznie wersje przeznaczone do pobrania.
+      </p>
+      <div class="divider"></div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-header">DOSTĘPNE APLIKACJE</div>
+      <div class="panel-body">
+        <div class="grid">
+          <article class="card">
+            <h3 class="card-title">Android Auto Installer</h3>
+            <p class="card-desc">
+              Instalator aplikacji APK przez bezprzewodowe ADB, bez roota i bez komputera.
+              Publiczna wersja pojawi się tutaj po finalnym zatwierdzeniu.
+            </p>
+            <div class="meta">Status: w przygotowaniu</div>
+            <div class="button-row">
+              <a class="btn btn-secondary" href="https://github.com/AMIGAnTOMEK" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">AMIGAnRADIO</h3>
+            <p class="card-desc">
+              Radio internetowe AMIGAnTOMEK. Sekcja gotowa na publikację kolejnych zatwierdzonych wersji Android i PWA.
+            </p>
+            <div class="meta">Status: publikacja zależna od decyzji</div>
+            <div class="button-row">
+              <a class="btn btn-secondary" href="https://github.com/AMIGAnTOMEK" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">RNMA DPF Monitor</h3>
+            <p class="card-desc">
+              Narzędzie do monitorowania parametrów DPF dla wybranych pojazdów RNM. Miejsce przygotowane pod przyszłe wydania.
+            </p>
+            <div class="meta">Status: w przygotowaniu</div>
+            <div class="button-row">
+              <a class="btn btn-secondary" href="https://github.com/AMIGAnTOMEK" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="placeholder">
+            <h3>Kolejne aplikacje</h3>
+            <p>
+              Tutaj będą dodawane następne publiczne pozycje: C3 FAP Monitor, Rozliczenie,
+              patche Yanosika i inne pliki, które wcześniej zatwierdzisz do publikacji.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">WSPARCIE PROJEKTU</div>
+      <div class="panel-body">
+        <div class="support">
+          <div class="support-text">
+            Jeśli chcesz wesprzeć rozwój projektów AMIGAnTOMEK, możesz postawić kawę.
+            Dzięki temu łatwiej rozwijać kolejne wersje aplikacji, utrzymywać repozytoria
+            i publikować następne aktualizacje.
+            <div class="small">Publiczne pliki trafiają tutaj dopiero po zatwierdzeniu.</div>
+          </div>
+          <div class="button-row">
+            <a class="btn btn-primary" href="https://buycoffee.to/amigantomek" target="_blank" rel="noopener noreferrer">☕ BuyCoffee</a>
+            <a class="btn btn-secondary" href="https://github.com/AMIGAnTOMEK" target="_blank" rel="noopener noreferrer">Profil GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 AMIGAnTOMEK
+    </footer>
+  </div>
+</body>
+</html>
