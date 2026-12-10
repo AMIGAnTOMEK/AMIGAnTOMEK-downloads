@@ -1,0 +1,26 @@
+name: Clean old Pages artifacts
+on:
+  push:
+    branches: [maintenance/pages-artifacts-20261210]
+    paths: ['.github/workflows/pages-artifact-cleanup.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retain three latest Pages artifacts only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "github-pages")' | jq -s 'sort_by(.created_at,.id) | reverse | .[3:] | .[].id' > "$RUNNER_TEMP/old-pages-artifacts"
+          while IFS= read -r id; do
+            [[ "$id" =~ ^[0-9]+$ ]] || exit 1
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+            echo "Deleted old Pages artifact $id"
+          done < "$RUNNER_TEMP/old-pages-artifacts"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "github-pages") | .id'
