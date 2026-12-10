@@ -1,14 +1,27 @@
 # AMIGAnTOMEK Download Center
 
-[Download Center](https://amigantomek.github.io/AMIGAnTOMEK-downloads/)
+[Download Center](https://amigantomek.github.io/AMIGAnTOMEK-downloads/) · [BuyCoffee](https://buycoffee.to/amigantomek)
 
-Public download portal for approved releases only.
+## Android Auto Installer
 
-- **AMIGAnRADIO**: links to the existing public Android releases and PWA; existing update URLs remain unchanged.
-- **Android Auto Installer**: becomes downloadable when a stable public release with tag `installer-aa-vVERSION` and asset `Installer-AA.apk` is published here. No APK is included yet.
+**Stable 2.3 (Build 17)** · Android 11+ for wireless ADB · 10 languages.
 
-The site automatically selects one of ten browser languages (PL, EN, DE, FR, ES, IT, PT, CS, SK, UK), with English fallback. Version, release date and per-asset download count come from public GitHub release metadata when available.
+- [Download Installer-AA.apk](https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases/download/installer-aa-v2.3-17/Installer-AA.apk)
+- [Instrukcja po polsku](docs/installer-aa/PL.md)
+- [English user guide](docs/installer-aa/EN.md)
+- [Release history](https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases)
 
-Other applications and source repositories are not included. Do not copy private source code, credentials or unapproved APKs into this repository.
+SHA-256 of build 17: `1cb5422a5647ad9c670c967f5ca5737dd94dc1e01ff50c83c25ff9cf77ef38af`.
 
-[BuyCoffee](https://buycoffee.to/amigantomek)
+## AMIGAnRADIO
+
+- [Android APK](https://github.com/AMIGAnTOMEK/AMIGAnRADIO-downloads/releases/latest/download/AMIGAnRADIO-latest.apk)
+- [PWA](https://amigantomek.github.io/AMIGAnRADIO-PWA/)
+
+Existing radio distribution and update URLs remain unchanged.
+
+## Distribution
+
+This repository hosts approved public downloads and user documentation, not private app sources. Installer releases use `installer-aa-vVERSION-BUILD` and the asset `Installer-AA.apk`, with BUILD matching the APK versionCode. Stable releases only; draft and prerelease builds are ignored by the updater. Preserve the existing package and signing certificate. Do not upload unapproved APKs, credentials or private sources.
+
+The website selects one of ten browser languages with English fallback. Release metadata and per-asset download counts are fetched when available.
