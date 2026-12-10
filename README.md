@@ -1,29 +1,14 @@
-# AMIGAnTOMEK-downloads
+# AMIGAnTOMEK Download Center
 
-Oficjalne publiczne centrum pobierania plików projektu **AMIGAnTOMEK**.
+[Download Center](https://amigantomek.github.io/AMIGAnTOMEK-downloads/)
 
-To repozytorium służy wyłącznie do publikacji zatwierdzonych publicznych plików, takich jak:
+Public download portal for approved releases only.
 
-- APK
-- ZIP
-- inne pakiety do pobrania
+- **AMIGAnRADIO**: links to the existing public Android releases and PWA; existing update URLs remain unchanged.
+- **Android Auto Installer**: becomes downloadable when a stable public release with tag `installer-aa-vVERSION` and asset `Installer-AA.apk` is published here. No APK is included yet.
 
-Kod źródłowy poszczególnych projektów może pozostawać prywatny.
+The site automatically selects one of ten browser languages (PL, EN, DE, FR, ES, IT, PT, CS, SK, UK), with English fallback. Version, release date and per-asset download count come from public GitHub release metadata when available.
 
-## Strona pobierania
+Other applications and source repositories are not included. Do not copy private source code, credentials or unapproved APKs into this repository.
 
-Po włączeniu GitHub Pages strona będzie dostępna jako centralne centrum pobierania.
-
-## Zasady publikacji
-
-- do repo trafiają tylko pliki zatwierdzone do publikacji,
-- nie wszystkie projekty muszą być publiczne,
-- publikacja odbywa się dopiero po akceptacji właściciela.
-
-## Autor
-
-**AMIGAnTOMEK**
-
-## Wsparcie
-
-BuyCoffee: https://buycoffee.to/amigantomek
+[BuyCoffee](https://buycoffee.to/amigantomek)
