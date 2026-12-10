@@ -51,3 +51,21 @@ release("AMIGAnTOMEK-downloads","Installer-AA.apk","installer-aa-").then(e=>{
  const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases";
  buttons.replaceChildren(a,b);
 }).catch(()=>{});
+
+const motionLabels={en:["Play animation","Pause animation"],pl:["Włącz animację","Wstrzymaj animację"],de:["Animation starten","Animation anhalten"],fr:["Lancer l’animation","Mettre en pause"],es:["Activar animación","Pausar animación"],it:["Avvia animazione","Sospendi animazione"],pt:["Iniciar animação","Pausar animação"],cs:["Spustit animaci","Pozastavit animaci"],sk:["Spustiť animáciu","Pozastaviť animáciu"],uk:["Увімкнути анімацію","Призупинити анімацію"]};
+const motionButton=document.getElementById("motion-toggle");
+const stage=motionButton.closest(".stage");
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+let motionPlaying=!reduceMotion.matches;
+function applyMotion(){
+ stage.classList.toggle("motion-playing",motionPlaying);
+ stage.classList.toggle("motion-paused",!motionPlaying);
+ const label=motionLabels[locale][motionPlaying?1:0];
+ motionButton.textContent=motionPlaying?"Ⅱ":"▶";
+ motionButton.setAttribute("aria-label",label);
+ motionButton.title=label;
+}
+motionButton.hidden=false;
+applyMotion();
+motionButton.addEventListener("click",()=>{motionPlaying=!motionPlaying;applyMotion();});
+if(reduceMotion.addEventListener)reduceMotion.addEventListener("change",e=>{motionPlaying=!e.matches;applyMotion();});
