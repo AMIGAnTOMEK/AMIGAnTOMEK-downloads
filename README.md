@@ -20,6 +20,12 @@ SHA-256 of build 17: `1cb5422a5647ad9c670c967f5ca5737dd94dc1e01ff50c83c25ff9cf77
 
 Existing radio distribution and update URLs remain unchanged.
 
+## RNMA DPF Monitor
+
+DPF monitoring for supported diesel ECUs and community diagnostic testing for other vehicles. Awaiting an approved public APK.
+
+Public release contract: `rnma-dpf-vVERSION-BUILD` with asset `RNMA-DPF-Monitor.apk`, where BUILD is the APK versionCode. Only explicitly approved, non-draft, non-prerelease releases appear in the Download Center. Preserve the existing package and signing certificate. The private development repository is not a public download source.
+
 ## Distribution
 
 This repository hosts approved public downloads and user documentation, not private app sources. Installer releases use `installer-aa-vVERSION-BUILD` and the asset `Installer-AA.apk`, with BUILD matching the APK versionCode. Stable releases only; draft and prerelease builds are ignored by the updater. Preserve the existing package and signing certificate. Do not upload unapproved APKs, credentials or private sources.

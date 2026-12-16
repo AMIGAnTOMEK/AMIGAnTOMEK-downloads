@@ -51,3 +51,39 @@ release("AMIGAnTOMEK-downloads","Installer-AA.apk","installer-aa-").then(e=>{
  const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases";
  buttons.replaceChildren(a,b);
 }).catch(()=>{});
+
+const rnmaDescriptions={
+ en:"DPF monitoring for supported diesel ECUs and a community diagnostic test for other vehicles.",
+ pl:"Monitorowanie DPF w obsługiwanych sterownikach Diesla oraz test społecznościowy dla pozostałych pojazdów.",
+ de:"DPF-Überwachung für unterstützte Dieselsteuergeräte und Community-Diagnosetest für weitere Fahrzeuge.",
+ fr:"Surveillance du FAP pour les calculateurs diesel compatibles et test de diagnostic communautaire pour les autres véhicules.",
+ es:"Monitorización del DPF en centralitas diésel compatibles y prueba de diagnóstico comunitaria para otros vehículos.",
+ it:"Monitoraggio DPF per centraline diesel supportate e test diagnostico della comunità per altri veicoli.",
+ pt:"Monitorização do DPF em unidades de controlo diesel compatíveis e teste de diagnóstico comunitário para outros veículos.",
+ cs:"Sledování DPF u podporovaných dieselových řídicích jednotek a komunitní diagnostický test pro ostatní vozidla.",
+ sk:"Monitorovanie DPF pre podporované dieselové riadiace jednotky a komunitný diagnostický test pre ostatné vozidlá.",
+ uk:"Моніторинг DPF для підтримуваних дизельних блоків керування та спільнотний діагностичний тест для інших автомобілів."
+};
+document.getElementById("rnma-description").textContent=rnmaDescriptions[locale]||rnmaDescriptions.en;
+async function rnmaRelease(){
+ const res=await fetch(api+"AMIGAnTOMEK-downloads/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"}});
+ if(!res.ok)throw Error("Release API unavailable");
+ const releases=await res.json();
+ if(!Array.isArray(releases))return null;
+ let best=null;
+ for(const r of releases){
+  const match=/^rnma-dpf-v([0-9]+\.[0-9]+\.[0-9]+)-([1-9][0-9]{0,8})$/.exec(r.tag_name);
+  if(r.draft!==false||r.prerelease!==false||!match||!Array.isArray(r.assets))continue;
+  const expected="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases/download/"+r.tag_name+"/RNMA-DPF-Monitor.apk";
+  const asset=r.assets.find(a=>a.name==="RNMA-DPF-Monitor.apk"&&a.state==="uploaded"&&a.browser_download_url===expected);
+  if(asset&&(!best||Number(match[2])>best.build))best={r,asset,url:expected,build:Number(match[2])};
+ }
+ return best;
+}
+rnmaRelease().then(e=>{
+ if(!e)return;
+ meta(document.getElementById("rnma-meta"),e,/^rnma-dpf-v/);
+ const a=document.createElement("a");a.className="button gold";a.textContent=t.apk;a.href=e.url;
+ const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases?q=rnma-dpf-v";
+ document.getElementById("rnma-actions").replaceChildren(a,b);
+}).catch(()=>{});
