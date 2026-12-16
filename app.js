@@ -72,18 +72,18 @@ async function rnmaRelease(){
  if(!Array.isArray(releases))return null;
  let best=null;
  for(const r of releases){
-  const match=/^rnma-dpf-v([0-9]+\.[0-9]+\.[0-9]+)-([1-9][0-9]{0,8})$/.exec(r.tag_name);
+  const match=/^amigandpf-v([0-9]+\.[0-9]+\.[0-9]+)-([1-9][0-9]{0,8})$/.exec(r.tag_name);
   if(r.draft!==false||r.prerelease!==false||!match||!Array.isArray(r.assets))continue;
-  const expected="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases/download/"+r.tag_name+"/RNMA-DPF-Monitor.apk";
-  const asset=r.assets.find(a=>a.name==="RNMA-DPF-Monitor.apk"&&a.state==="uploaded"&&a.browser_download_url===expected);
+  const expected="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases/download/"+r.tag_name+"/AMIGAnDPF.apk";
+  const asset=r.assets.find(a=>a.name==="AMIGAnDPF.apk"&&a.state==="uploaded"&&a.browser_download_url===expected);
   if(asset&&(!best||Number(match[2])>best.build))best={r,asset,url:expected,build:Number(match[2])};
  }
  return best;
 }
 rnmaRelease().then(e=>{
  if(!e)return;
- meta(document.getElementById("rnma-meta"),e,/^rnma-dpf-v/);
+ meta(document.getElementById("rnma-meta"),e,/^amigandpf-v/);
  const a=document.createElement("a");a.className="button gold";a.textContent=t.apk;a.href=e.url;
- const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases?q=rnma-dpf-v";
+ const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases?q=amigandpf-v";
  document.getElementById("rnma-actions").replaceChildren(a,b);
 }).catch(()=>{});

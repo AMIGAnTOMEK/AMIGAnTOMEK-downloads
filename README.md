@@ -20,11 +20,11 @@ SHA-256 of build 17: `1cb5422a5647ad9c670c967f5ca5737dd94dc1e01ff50c83c25ff9cf77
 
 Existing radio distribution and update URLs remain unchanged.
 
-## RNMA DPF Monitor
+## AMIGAnDPF
 
-DPF monitoring for supported diesel ECUs and community diagnostic testing for other vehicles. Awaiting an approved public APK.
+DPF monitoring for supported diesel ECUs and community diagnostic testing for other vehicles. Awaiting the first approved AMIGAnDPF public APK.
 
-Public release contract: `rnma-dpf-vVERSION-BUILD` with asset `RNMA-DPF-Monitor.apk`, where BUILD is the APK versionCode. Only explicitly approved, non-draft, non-prerelease releases appear in the Download Center. Preserve the existing package and signing certificate. The private development repository is not a public download source.
+Public release contract: `amigandpf-vVERSION-BUILD` with asset `AMIGAnDPF.apk`, where BUILD is the APK versionCode. Only explicitly approved, non-draft, non-prerelease releases appear in the Download Center. Preserve the existing package and signing certificate. The private development repository is not a public download source.
 
 ## Distribution
 
