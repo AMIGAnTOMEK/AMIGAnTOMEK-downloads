@@ -22,7 +22,10 @@ Existing radio distribution and update URLs remain unchanged.
 
 ## AMIGAnDPF
 
-DPF monitoring for supported diesel ECUs and community diagnostic testing for other vehicles. Awaiting the first approved AMIGAnDPF public APK.
+DPF monitoring for supported diesel ECUs and community diagnostic testing for other vehicles. Public version 0.5.0 (build 31) is available.
+
+- [Tester guide and report form / Instrukcja i formularz](https://amigantomek.github.io/AMIGAnTOMEK-downloads/tester.html)
+- [Build 31 APK](https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases/download/amigandpf-v0.5.0-31/AMIGAnDPF.apk)
 
 Public release contract: `amigandpf-vVERSION-BUILD` with asset `AMIGAnDPF.apk`, where BUILD is the APK versionCode. Only explicitly approved, non-draft, non-prerelease releases appear in the Download Center. Preserve the existing package and signing certificate. The private development repository is not a public download source.
 
