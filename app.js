@@ -42,7 +42,30 @@ function meta(el,entry,prefix){
  parts.push(t.downloads+": "+new Intl.NumberFormat(locale).format(entry.asset.download_count));
  el.textContent=parts.join(" · ");
 }
-release("AMIGAnRADIO-downloads","AMIGAnRADIO-latest.apk").then(e=>{if(e)meta(document.getElementById("radio-meta"),e)}).catch(()=>{});
+// Android and Windows releases share a repository; select the highest stable Android build.
+async function radioRelease(){
+ const repo="AMIGAnRADIO-downloads", name="AMIGAnRADIO-latest.apk";
+ const res=await fetch(api+repo+"/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+ if(!res.ok)throw Error("Radio release API unavailable");
+ const releases=await res.json();
+ if(!Array.isArray(releases))return null;
+ let best=null;
+ for(const r of releases){
+  const m=/^v\d+\.\d+\.\d+-(\d+)$/.exec(r.tag_name);
+  if(r.draft!==false||r.prerelease!==false||!m||!Array.isArray(r.assets))continue;
+  const build=Number(m[1]);
+  if(!Number.isSafeInteger(build)||build<164||(best&&build<=best.build))continue;
+  const url="https://github.com/AMIGAnTOMEK/"+repo+"/releases/download/"+r.tag_name+"/"+name;
+  const asset=r.assets.find(a=>a.name===name&&a.state==="uploaded"&&a.browser_download_url===url&&a.size>0);
+  if(asset)best={r,asset,url,build};
+ }
+ return best;
+}
+radioRelease().then(e=>{
+ if(!e)return;
+ document.getElementById("radio-apk").href=e.url;
+ meta(document.getElementById("radio-meta"),e);
+}).catch(()=>{});
 release("AMIGAnTOMEK-downloads","Installer-AA.apk","installer-aa-").then(e=>{
  if(!e)return;
  meta(document.getElementById("installer-meta"),e,/^installer-aa-v?/);
