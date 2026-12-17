@@ -20,7 +20,7 @@ SHA-256 of build 17: `1cb5422a5647ad9c670c967f5ca5737dd94dc1e01ff50c83c25ff9cf77
 
 Existing radio distribution and update URLs remain unchanged.
 
-## AMIGAnDPF
+## DPF Insight (formerly AMIGAnDPF)
 
 DPF monitoring for supported diesel ECUs and community diagnostic testing for other vehicles. Public version 0.5.0 (build 31) is available.
 
