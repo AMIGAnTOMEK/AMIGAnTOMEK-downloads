@@ -76,16 +76,16 @@ release("AMIGAnTOMEK-downloads","Installer-AA.apk","installer-aa-").then(e=>{
 }).catch(()=>{});
 
 const rnmaDescriptions={
- en:"DPF monitoring for supported diesel ECUs and a community diagnostic test for other vehicles.",
- pl:"Monitorowanie DPF w obsługiwanych sterownikach Diesla oraz test społecznościowy dla pozostałych pojazdów.",
- de:"DPF-Überwachung für unterstützte Dieselsteuergeräte und Community-Diagnosetest für weitere Fahrzeuge.",
- fr:"Surveillance du FAP pour les calculateurs diesel compatibles et test de diagnostic communautaire pour les autres véhicules.",
- es:"Monitorización del DPF en centralitas diésel compatibles y prueba de diagnóstico comunitaria para otros vehículos.",
- it:"Monitoraggio DPF per centraline diesel supportate e test diagnostico della comunità per altri veicoli.",
- pt:"Monitorização do DPF em unidades de controlo diesel compatíveis e teste de diagnóstico comunitário para outros veículos.",
- cs:"Sledování DPF u podporovaných dieselových řídicích jednotek a komunitní diagnostický test pro ostatní vozidla.",
- sk:"Monitorovanie DPF pre podporované dieselové riadiace jednotky a komunitný diagnostický test pre ostatné vozidlá.",
- uk:"Моніторинг DPF для підтримуваних дизельних блоків керування та спільнотний діагностичний тест для інших автомобілів."
+ "en": "DPF monitoring app developed for diesel vehicles from Renault, Dacia, Nissan, Mitsubishi and selected Mercedes-Benz models. Live monitoring for supported ECUs; community testing for others.",
+ "pl": "Aplikacja do monitorowania DPF rozwijana dla samochodów Renault, Dacia, Nissan, Mitsubishi i wybranych modeli Mercedes-Benz z silnikami Diesla. Monitoring dla obsługiwanych sterowników, dla pozostałych tryb testowy.",
+ "de": "App zur DPF-Überwachung für Dieselfahrzeuge von Renault, Dacia, Nissan, Mitsubishi und ausgewählte Mercedes-Benz-Modelle. Live-Überwachung für unterstützte Steuergeräte, Community-Test für andere.",
+ "fr": "Application de surveillance du FAP développée pour les véhicules diesel Renault, Dacia, Nissan, Mitsubishi et certains modèles Mercedes-Benz. Suivi en direct pour les calculateurs compatibles ; test communautaire pour les autres.",
+ "es": "Aplicación de monitorización del DPF desarrollada para vehículos diésel de Renault, Dacia, Nissan, Mitsubishi y determinados modelos de Mercedes-Benz. Monitorización en tiempo real para centralitas compatibles y pruebas comunitarias para las demás.",
+ "it": "App di monitoraggio DPF sviluppata per veicoli diesel Renault, Dacia, Nissan, Mitsubishi e alcuni modelli Mercedes-Benz. Monitoraggio in tempo reale per le centraline compatibili e test della comunità per le altre.",
+ "pt": "Aplicação de monitorização do DPF desenvolvida para veículos diesel da Renault, Dacia, Nissan, Mitsubishi e alguns modelos Mercedes-Benz. Monitorização em tempo real para unidades de controlo compatíveis e testes comunitários para as restantes.",
+ "cs": "Aplikace pro sledování DPF vyvíjená pro dieselové vozy Renault, Dacia, Nissan, Mitsubishi a vybrané modely Mercedes-Benz. Sledování v reálném čase pro podporované řídicí jednotky, pro ostatní komunitní testování.",
+ "sk": "Aplikácia na monitorovanie DPF vyvíjaná pre dieselové vozidlá Renault, Dacia, Nissan, Mitsubishi a vybrané modely Mercedes-Benz. Monitorovanie v reálnom čase pre podporované riadiace jednotky, pre ostatné komunitné testovanie.",
+ "uk": "Застосунок для моніторингу DPF, розроблений для дизельних автомобілів Renault, Dacia, Nissan, Mitsubishi та окремих моделей Mercedes-Benz. Моніторинг у реальному часі для підтримуваних блоків керування, для інших — тестування спільнотою."
 };
 document.getElementById("rnma-description").textContent=rnmaDescriptions[locale]||rnmaDescriptions.en;
 async function rnmaRelease(){
