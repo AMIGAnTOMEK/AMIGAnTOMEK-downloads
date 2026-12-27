@@ -36,7 +36,7 @@ async function release(repo,assetName,tagPrefix){
 }
 function meta(el,entry,prefix){
  const date=new Date(entry.r.published_at);
- const version=entry.r.tag_name.replace(prefix||/^v/,"");
+ const version=entry.displayVersion||entry.r.tag_name.replace(prefix||/^v/,"");
  const parts=[t.version+": "+version];
  if(!Number.isNaN(date.getTime()))parts.push(new Intl.DateTimeFormat(locale,{dateStyle:"medium"}).format(date));
  parts.push(t.downloads+": "+new Intl.NumberFormat(locale).format(entry.asset.download_count));
@@ -64,6 +64,12 @@ async function radioRelease(){
 radioRelease().then(e=>{
  if(!e)return;
  document.getElementById("radio-apk").href=e.url;
+ // Keep selecting by the technical build; reset only the visible radio version.
+ const match=/^v(2\.\d+\.\d+)-(\d+)$/.exec(e.r.tag_name);
+ if(match&&e.build>205){
+  const version=match[1]==="2.0.0"?"2.0":match[1];
+  e.displayVersion=version+" ("+ (e.build-205) +")";
+ }
  meta(document.getElementById("radio-meta"),e);
 }).catch(()=>{});
 release("AMIGAnTOMEK-downloads","Installer-AA.apk","installer-aa-").then(e=>{
