@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Official AMIGAnTOMEK downloads — AMIGAnRADIO, Android Auto Installer, DPF Insight and AqLogbook.">
-<meta name="theme-color" content="#101b2c">
+<meta name="theme-color" content="#101214">
 <title>AMIGAnTOMEK · Download Center</title>
 <link rel="icon" href="assets/radio.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="premium.css?v=1">
 <script src="app.js?v=12" defer></script>
-<script src="boing.js?v=1" defer></script>
+<script src="catalog.js?v=1" defer></script>
 </head>
 <body>
 <main class="wrap">
-<header class="hero">
-<div class="brand">AMIGAnTOMEK</div>
-<h1>Download Center</h1>
+<header><strong>AMIGAn<span>TOMEK</span></strong><nav><a href="#apps" data-i="apps">Applications</a><a href="#support" class="button">☕ BuyCoffee</a></nav></header>
+<section class="hero">
+<div><h1><span id="line1">My apps.</span><br><em id="line2">Your passions.</em></h1>
 <p data-i="intro">Official applications and downloads.</p>
-<div class="stage" aria-hidden="true"><div class="platform"></div><div class="ball-shadow"></div><div class="ball"><canvas id="boing-ball" width="144" height="144"></canvas></div></div>
-</header>
+<a class="button gold" href="#apps"><span id="browse">Browse apps</span> ↓</a></div>
+<img src="assets/suzi.webp" alt="AMIGAnTOMEK · Suzuki Boulevard C90" width="1536" height="1024" fetchpriority="high">
+</section>
 <section aria-labelledby="apps">
-<div class="section-title"><h2 id="apps" data-i="apps">Applications</h2><span>04</span></div>
+<div class="row"><h2 id="apps" data-i="apps">Applications</h2><div id="filters"></div></div>
 <div class="grid">
-<article class="card">
+<article class="card" data-filter="12">
 <div class="card-head"><img src="assets/radio.png" alt="" width="96" height="96"><div><span class="eyebrow">ANDROID · PWA</span><h3>AMIGAnRADIO</h3></div></div>
 <p class="desc" data-i="radio">Internet radio player with station playlists, metadata and audio controls.</p>
 <div class="meta" id="radio-meta" aria-live="polite"></div>
@@ -31,14 +32,7 @@
 </div>
 <p class="pwa-help" data-i="pwaHelp">PWA (Progressive Web App) runs directly in a web browser on Android, iPhone, iPad and computers. No APK is needed; you can also add it to your home screen where supported.</p>
 </article>
-<article class="card">
-<div class="card-head"><img src="assets/installer.webp" alt="" width="96" height="96"><div><span class="eyebrow">ANDROID · ADB</span><h3>Android Auto Installer</h3></div></div>
-<p class="desc" data-i="installer">Install and update Android Auto apps from outside Google Play. No root or computer required, using wireless ADB. Android 11+. Visibility in Android Auto depends on app compatibility and system restrictions.</p>
-<div class="meta" id="installer-meta" aria-live="polite">2.3 · Build 19</div>
-<div class="buttons" id="installer-actions"><a class="button gold" data-i="apk" href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases/download/installer-aa-v2.3-19/Installer-AA.apk">Download for Android (APK)</a></div>
-<div class="buttons"><a class="plain" href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/blob/main/docs/installer-aa/PL.md" lang="pl">Instrukcja PL</a><a class="plain" href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/blob/main/docs/installer-aa/EN.md" lang="en">Guide EN</a></div>
-</article>
-<article class="card">
+<article class="card" data-filter="1">
 <div class="card-head"><img src="assets/amigandpf.webp" alt="" width="96" height="96"><div><span class="eyebrow">ANDROID · OBD II</span><h3>DPF Insight</h3><span class="eyebrow">formerly AMIGAnDPF</span></div></div>
 <p class="desc" id="rnma-description">DPF monitoring app developed for diesel vehicles from Renault, Dacia, Nissan, Mitsubishi and selected Mercedes-Benz models. Live monitoring for supported ECUs; community testing for others.</p>
 <p class="pwa-help" id="rnma-installer-help">For Android Auto banners, install and update DPF Insight using Android Auto Installer. Do not uninstall the existing app.</p>
@@ -46,7 +40,7 @@
 <div class="buttons" id="rnma-actions"><span class="button unavailable" aria-disabled="true" data-i="soon">Not yet available</span></div>
 <div class="buttons"><a class="button" href="tester.html" lang="pl">Instrukcja i formularz testera</a><a class="plain" href="tester.html#en" lang="en">Tester guide EN</a></div>
 </article>
-<article class="card">
+<article class="card" data-filter="3">
 <div class="card-head"><img class="aqlogbook-icon" src="assets/aqlogbook.png?v=3" alt="" width="96" height="96"><div><span class="eyebrow">ANDROID · BLE</span><h3>AqLogbook</h3></div></div>
 <div class="desc aqlogbook-description">
 <p id="aqlogbook-description">Advanced dive logbook with Aqualung i330R Bluetooth support, interactive dive profiles, statistics, maps, equipment catalog, multimedia and support for popular data formats:</p>
@@ -61,9 +55,16 @@
 <div class="meta" id="aqlogbook-meta" aria-live="polite" data-i="pending">Awaiting approved public release</div>
 <div class="buttons" id="aqlogbook-actions"><span class="button unavailable" aria-disabled="true" data-i="soon">Not yet available</span></div>
 </article>
+<article class="card" data-filter="1">
+<div class="card-head"><img src="assets/installer.webp" alt="" width="96" height="96"><div><span class="eyebrow">ANDROID · ADB</span><h3>Android Auto Installer</h3></div></div>
+<p class="desc" data-i="installer">Install and update Android Auto apps from outside Google Play. No root or computer required, using wireless ADB. Android 11+. Visibility in Android Auto depends on app compatibility and system restrictions.</p>
+<div class="meta" id="installer-meta" aria-live="polite">2.3 · Build 19</div>
+<div class="buttons" id="installer-actions"><a class="button gold" data-i="apk" href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases/download/installer-aa-v2.3-19/Installer-AA.apk">Download for Android (APK)</a></div>
+<div class="buttons"><a class="plain" href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/blob/main/docs/installer-aa/PL.md" lang="pl">Instrukcja PL</a><a class="plain" href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/blob/main/docs/installer-aa/EN.md" lang="en">Guide EN</a></div>
+</article>
 </div>
 </section>
-<section class="support">
+<section class="support" id="support">
 <div><h2 data-i="support">Support the projects</h2><p data-i="supportdesc">If you enjoy the apps, you can support their development with a virtual coffee.</p></div>
 <div class="buttons"><a class="button gold" href="https://buycoffee.to/amigantomek">☕ BuyCoffee</a><a class="button" href="https://github.com/AMIGAnTOMEK">GitHub</a></div>
 </section>
