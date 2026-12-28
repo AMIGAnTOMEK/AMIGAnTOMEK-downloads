@@ -77,8 +77,7 @@ release("AMIGAnTOMEK-downloads","Installer-AA.apk","installer-aa-").then(e=>{
  meta(document.getElementById("installer-meta"),e,/^installer-aa-v?/);
  const buttons=document.getElementById("installer-actions");
  const a=document.createElement("a");a.className="button gold";a.textContent=t.apk;a.href=e.url;
- const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases";
- buttons.replaceChildren(a,b);
+ buttons.replaceChildren(a);
 }).catch(()=>{});
 
 const rnmaDescriptions={
@@ -113,8 +112,7 @@ rnmaRelease().then(e=>{
  if(!e)return;
  meta(document.getElementById("rnma-meta"),e,/^amigandpf-v/);
  const a=document.createElement("a");a.className="button gold";a.textContent=t.apk;a.href=e.url;
- const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases?q=amigandpf-v";
- document.getElementById("rnma-actions").replaceChildren(a,b);
+ document.getElementById("rnma-actions").replaceChildren(a);
 }).catch(()=>{});
 
 const aqlogbookDescriptions={
@@ -228,6 +226,5 @@ aqlogbookRelease().then(e=>{
  if(!m||!buttons)return;
  meta(m,e,/^aqlogbook-v/);
  const a=document.createElement("a");a.className="button gold";a.textContent=t.apk;a.href=e.url;
- const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases?q=aqlogbook-v";
- buttons.replaceChildren(a,b);
+ buttons.replaceChildren(a);
 }).catch(()=>{});
