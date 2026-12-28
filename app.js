@@ -116,3 +116,118 @@ rnmaRelease().then(e=>{
  const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases?q=amigandpf-v";
  document.getElementById("rnma-actions").replaceChildren(a,b);
 }).catch(()=>{});
+
+const aqlogbookDescriptions={
+ "en": [
+  "Advanced dive logbook with Aqualung i330R Bluetooth support, interactive dive profiles, statistics, maps, equipment catalog, multimedia and support for popular data formats:",
+  "Import: Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Export: Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Backups: ZIP archives with data restoration.",
+  "Sharing: graphical dive cards in PNG format.",
+  "Your underwater memories always at hand."
+ ],
+ "pl": [
+  "Zaawansowany dziennik nurkowy z obsługą Bluetooth Aqualung i330R, interaktywnymi profilami nurkowań, statystykami, mapami, katalogiem wyposażenia, multimediami oraz obsługą popularnych formatów danych:",
+  "Import: Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Eksport: Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Kopie bezpieczeństwa: archiwa ZIP z możliwością przywracania danych.",
+  "Udostępnianie: graficzne karty nurkowań w formacie PNG.",
+  "Twoje podwodne wspomnienia zawsze pod ręką."
+ ],
+ "de": [
+  "Erweitertes Tauchlogbuch mit Bluetooth-Unterstützung für Aqualung i330R, interaktiven Tauchprofilen, Statistiken, Karten, Ausrüstungskatalog, Multimedia und Unterstützung gängiger Datenformate:",
+  "Import: Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Export: Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Datensicherung: ZIP-Archive mit Wiederherstellung.",
+  "Teilen: grafische Tauchgangskarten im PNG-Format.",
+  "Deine Unterwassererinnerungen immer griffbereit."
+ ],
+ "fr": [
+  "Carnet de plongée avancé avec prise en charge Bluetooth de l’Aqualung i330R, profils de plongée interactifs, statistiques, cartes, catalogue de matériel, multimédia et prise en charge des formats de données courants :",
+  "Importation : Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Exportation : Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Sauvegardes : archives ZIP avec restauration des données.",
+  "Partage : fiches de plongée graphiques au format PNG.",
+  "Vos souvenirs sous-marins toujours à portée de main."
+ ],
+ "es": [
+  "Diario de buceo avanzado con compatibilidad Bluetooth con Aqualung i330R, perfiles de inmersión interactivos, estadísticas, mapas, catálogo de equipo, contenido multimedia y compatibilidad con formatos de datos populares:",
+  "Importación: Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Exportación: Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Copias de seguridad: archivos ZIP con restauración de datos.",
+  "Compartir: fichas gráficas de inmersiones en formato PNG.",
+  "Tus recuerdos submarinos siempre a mano."
+ ],
+ "it": [
+  "Diario di immersione avanzato con supporto Bluetooth per Aqualung i330R, profili di immersione interattivi, statistiche, mappe, catalogo dell’attrezzatura, contenuti multimediali e supporto dei formati di dati più diffusi:",
+  "Importazione: Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Esportazione: Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Backup: archivi ZIP con ripristino dei dati.",
+  "Condivisione: schede grafiche delle immersioni in formato PNG.",
+  "I tuoi ricordi subacquei sempre a portata di mano."
+ ],
+ "pt": [
+  "Diário de mergulho avançado com suporte Bluetooth para Aqualung i330R, perfis de mergulho interativos, estatísticas, mapas, catálogo de equipamento, multimédia e suporte para formatos de dados populares:",
+  "Importação: Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Exportação: Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Cópias de segurança: arquivos ZIP com restauro de dados.",
+  "Partilha: fichas gráficas de mergulho em formato PNG.",
+  "As tuas memórias subaquáticas sempre à mão."
+ ],
+ "cs": [
+  "Pokročilý potápěčský deník s podporou Bluetooth pro Aqualung i330R, interaktivními profily ponorů, statistikami, mapami, katalogem vybavení, multimédii a podporou běžných datových formátů:",
+  "Import: Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Export: Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Zálohy: archivy ZIP s možností obnovení dat.",
+  "Sdílení: grafické karty ponorů ve formátu PNG.",
+  "Tvé vzpomínky pod vodou vždy po ruce."
+ ],
+ "sk": [
+  "Pokročilý potápačský denník s podporou Bluetooth pre Aqualung i330R, interaktívnymi profilmi ponorov, štatistikami, mapami, katalógom výstroja, multimédiami a podporou bežných dátových formátov:",
+  "Import: Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Export: Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Zálohy: archívy ZIP s možnosťou obnovy údajov.",
+  "Zdieľanie: grafické karty ponorov vo formáte PNG.",
+  "Tvoje podvodné spomienky vždy poruke."
+ ],
+ "uk": [
+  "Розширений журнал занурень із підтримкою Bluetooth для Aqualung i330R, інтерактивними профілями занурень, статистикою, картами, каталогом спорядження, мультимедіа та підтримкою популярних форматів даних:",
+  "Імпорт: Subsurface (SSRF/XML), UDDF, UDCF.",
+  "Експорт: Subsurface (SSRF/XML), UDDF, CSV, PDF.",
+  "Резервні копії: ZIP-архіви з можливістю відновлення даних.",
+  "Поширення: графічні картки занурень у форматі PNG.",
+  "Твої підводні спогади завжди під рукою."
+ ]
+};
+
+const aqlogbookFields=["description","import","export","backup","share","tagline"];
+aqlogbookFields.forEach((key,i)=>{
+ const el=document.getElementById("aqlogbook-"+key);
+ if(el)el.textContent=(aqlogbookDescriptions[locale]||aqlogbookDescriptions.en)[i];
+});
+async function aqlogbookRelease(){
+ const res=await fetch(api+"AMIGAnTOMEK-downloads/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+ if(!res.ok)throw Error("AqLogbook release API unavailable");
+ const releases=await res.json();
+ if(!Array.isArray(releases))return null;
+ let best=null;
+ for(const r of releases){
+  const m=/^aqlogbook-v(\d+\.\d+\.\d+)-([1-9]\d{0,8})$/.exec(r.tag_name);
+  if(r.draft!==false||r.prerelease!==false||!m||!Array.isArray(r.assets))continue;
+  const build=Number(m[2]);
+  if(build<11||(best&&build<=best.build))continue;
+  const url="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases/download/"+r.tag_name+"/AqLogbook.apk";
+  const asset=r.assets.find(a=>a.name==="AqLogbook.apk"&&a.state==="uploaded"&&a.browser_download_url===url&&a.size>0);
+  if(asset)best={r,asset,url,build,displayVersion:m[1]+" ("+build+")"};
+ }
+ return best;
+}
+aqlogbookRelease().then(e=>{
+ if(!e)return;
+ const m=document.getElementById("aqlogbook-meta"),buttons=document.getElementById("aqlogbook-actions");
+ if(!m||!buttons)return;
+ meta(m,e,/^aqlogbook-v/);
+ const a=document.createElement("a");a.className="button gold";a.textContent=t.apk;a.href=e.url;
+ const b=document.createElement("a");b.className="plain";b.textContent=t.history;b.href="https://github.com/AMIGAnTOMEK/AMIGAnTOMEK-downloads/releases?q=aqlogbook-v";
+ buttons.replaceChildren(a,b);
+}).catch(()=>{});
