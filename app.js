@@ -93,20 +93,6 @@ const rnmaDescriptions={
  "uk": "Застосунок для моніторингу DPF, розроблений для дизельних автомобілів Renault, Dacia, Nissan, Mitsubishi та окремих моделей Mercedes-Benz. Моніторинг у реальному часі для підтримуваних блоків керування, для інших — тестування спільнотою."
 };
 document.getElementById("rnma-description").textContent=rnmaDescriptions[locale]||rnmaDescriptions.en;
-const rnmaInstallerHelp={
-  "en": "For Android Auto banners, install and update DPF Insight using Android Auto Installer. Do not uninstall the existing app.",
-  "pl": "Aby korzystać z banerów Android Auto, instaluj i aktualizuj DPF Insight przez Android Auto Installer. Nie odinstalowuj dotychczasowej aplikacji.",
-  "de": "Für Android-Auto-Banner DPF Insight mit Android Auto Installer installieren und aktualisieren. Die vorhandene App nicht deinstallieren.",
-  "fr": "Pour les notifications Android Auto, installez et mettez à jour DPF Insight avec Android Auto Installer. Ne désinstallez pas l’application existante.",
-  "es": "Para recibir avisos en Android Auto, instala y actualiza DPF Insight con Android Auto Installer. No desinstales la aplicación existente.",
-  "it": "Per gli avvisi di Android Auto, installa e aggiorna DPF Insight con Android Auto Installer. Non disinstallare l’app esistente.",
-  "pt": "Para receber avisos no Android Auto, instale e atualize o DPF Insight com Android Auto Installer. Não desinstale a aplicação existente.",
-  "cs": "Pro oznámení v Android Auto instalujte a aktualizujte DPF Insight pomocí Android Auto Installer. Stávající aplikaci neodinstalovávejte.",
-  "sk": "Pre upozornenia v Android Auto inštalujte a aktualizujte DPF Insight pomocou Android Auto Installer. Existujúcu aplikáciu neodinštalujte.",
-  "uk": "Для сповіщень Android Auto встановлюйте й оновлюйте DPF Insight через Android Auto Installer. Не видаляйте наявний застосунок."
-};
-const rnmaHelp=document.getElementById("rnma-installer-help");
-if(rnmaHelp)rnmaHelp.textContent=rnmaInstallerHelp[locale]||rnmaInstallerHelp.en;
 async function rnmaRelease(){
  const res=await fetch(api+"AMIGAnTOMEK-downloads/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"}});
  if(!res.ok)throw Error("Release API unavailable");
