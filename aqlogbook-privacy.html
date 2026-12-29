@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polityka prywatności · AqLogbook</title>
+<meta name="description" content="Jak AqLogbook przechowuje dziennik nurkowy, kiedy korzysta z Dysku Google i jak usunąć dane oraz kopie ZIP.">
+<meta name="theme-color" content="#101214">
+<link rel="icon" href="assets/aqlogbook.png?v=3">
+<link rel="stylesheet" href="aqlogbook-docs.css">
+</head>
+<body>
+<header>
+<a class="brand" href="./#aqlogbook">AMIGAn<span>TOMEK</span></a>
+<nav class="languages" aria-label="Język / Language"><a href="#pl" lang="pl">Polski</a><a href="#en" lang="en">English</a></nav>
+</header>
+<main>
+<article id="pl" lang="pl">
+<div class="intro">
+<div class="product"><img src="assets/aqlogbook.png?v=3" alt="" width="44" height="44"><span>AqLogbook</span><time datetime="2026-12-29">29 grudnia 2026</time></div>
+<h1>Polityka prywatności</h1>
+<p>Dziennik nurkowy jest zapisany na Twoim urządzeniu. Możesz prowadzić go bez konta Google. To Ty decydujesz, czy i gdzie zapisać kopię oraz komu udostępnić dane.</p>
+</div>
+<div class="layout">
+<aside><h2 id="pl-toc">Na tej stronie</h2>
+<nav aria-labelledby="pl-toc">
+<a href="#pl-dziennik">Dane na telefonie</a>
+<a href="#pl-uprawnienia">Uprawnienia Androida</a>
+<a href="#pl-dysk">Dysk Google</a>
+<a href="#pl-usuwanie">Usuwanie danych</a>
+<a href="#pl-siec">Połączenia z siecią</a>
+<a href="#pl-kontakt">Kontakt i prawa</a>
+</nav></aside>
+<div>
+<section id="pl-dziennik">
+<h2>Co zapisuje AqLogbook</h2>
+<p>Aplikacja przechowuje w lokalnej bazie i plikach dane, które wpiszesz, zaimportujesz lub odczytasz z komputera nurkowego. Służą do prowadzenia dziennika, wyświetlania profili i map, obliczania statystyk oraz przypominania o serwisie sprzętu.</p>
+<ul>
+<li>W dzienniku mogą znaleźć się daty, miejsca, współrzędne, głębokości, czasy, próbki, zdarzenia, parametry gazów, dane sprzętu i zapisy z urządzenia nurkowego.</li>
+<li>Profil nurka, certyfikaty, zdjęcia, filmy, notatki oraz dane partnerów zależą od tego, co dodasz. Przy imporcie kontaktu aplikacja odczytuje dane wybranej osoby, w tym dostępne imię i nazwisko, telefon, e-mail, adres i zdjęcie.</li>
+</ul>
+<p>Autor nie ma zdalnego dostępu do Twojego dziennika. AqLogbook nie wysyła go na serwer autora i nie zawiera modułów reklamowych ani analityki zachowania użytkowników.</p>
+</section>
+<section id="pl-uprawnienia">
+<h2>Do czego służą uprawnienia</h2>
+<p><strong>Bluetooth i urządzenia w pobliżu</strong> pozwalają wyszukać komputer nurkowy i pobrać nurkowania. Starsze wersje Androida mogą wymagać do wyszukiwania także uprawnienia do lokalizacji. Klucze parowania są chronione przy użyciu Android Keystore.</p>
+<p><strong>Lokalizacja</strong> pozwala na Twoje żądanie uzupełnić współrzędne miejsca. <strong>Kontakty i pliki</strong> umożliwiają dodanie partnera, multimediów, import, eksport oraz wybór miejsca zapisu. <strong>Powiadomienia</strong> służą m.in. do przypominania o serwisie i zgłaszania problemów z kopią.</p>
+<p>Uprawnienia możesz zmienić w ustawieniach Androida dla AqLogbook. Odmowa ogranicza działanie funkcji, która potrzebuje danego uprawnienia.</p>
+</section>
+<section id="pl-dysk">
+<h2>Opcjonalna kopia na Dysku Google</h2>
+<p class="note">Opis dotyczy wersji z opcją <strong>Więcej → Kopie po zmianach → Włącz kopie na Dysku Google</strong>. Wersja 0.1.11 (build 12) nie zawiera tej funkcji.</p>
+<p>Po wybraniu konta i udzieleniu zgody przez Google aplikacja tworzy na Twoim Dysku prywatny folder <strong>AqLogbook</strong>. Przesyła do niego przez HTTPS pełną kopię ZIP przy pierwszym włączeniu, a kolejne po zmianach w dzienniku lub profilu. Po przerwie w dostępie do sieci aplikacja może ponowić próbę, także przy następnym otwarciu.</p>
+<p><strong>ZIP zawiera dane dziennika, profil, dane partnerów i dołączone multimedia.</strong> Aplikacja nie szyfruje samego archiwum. Osoba, której udostępnisz plik, może odczytać jego zawartość. Kopia na Dysku nie daje autorowi dostępu do plików.</p>
+<p>Zakres <code>drive.file</code> obejmuje pliki utworzone przez aplikację lub udostępnione jej przez użytkownika. Nie daje dostępu do całego Dysku. AqLogbook korzysta z niego wyłącznie do obsługi własnego folderu i kopii. Sprawdza właściciela, ustawienia udostępniania folderu, identyfikatory, nazwy, daty, rozmiary i sumy kontrolne plików, aby rozpoznać właściwe kopie i potwierdzić zapis.</p>
+<p>Telefon przechowuje identyfikator konta na Dysku, identyfikator folderu, oznaczenie serii kopii tej instalacji oraz stan ostatniego zapisu. Aplikacja umieszcza oznaczenie serii także w metadanych folderu i kopii. Tymczasowego tokenu dostępu używa w pamięci, bez zapisywania go w swoich plikach. Logowanie obsługuje Google.</p>
+<p>Dane z usług Google służą wyłącznie do wykonywania i porządkowania kopii. Autor nie sprzedaje ich, nie przekazuje reklamodawcom ani nie wykorzystuje do profilowania lub trenowania modeli AI. Korzystanie przez AqLogbook z danych otrzymanych z interfejsów API Google i ich przekazywanie podlega <a href="https://developers.google.com/terms/api-services-user-data-policy">zasadom Google dotyczącym danych użytkowników</a>, w tym wymogom ograniczonego wykorzystania (Limited Use). Zobacz też <a href="https://policies.google.com/privacy?hl=pl">politykę prywatności Google</a>.</p>
+</section>
+<section id="pl-usuwanie">
+<h2>Jak wyłączyć kopie i usunąć dane</h2>
+<p>Przy kopiach po zmianach wybierasz liczbę zachowywanych archiwów, domyślnie pięć. Po potwierdzeniu nowego zapisu aplikacja usuwa nadmiarowe automatyczne kopie tej instalacji w wybranym folderze, a na Dysku Google przenosi je do kosza. Ręczne kopie ZIP pozostają do Twojej dyspozycji.</p>
+<ol>
+<li>Aby zatrzymać kolejne wysyłki, wybierz <strong>Więcej → Kopie po zmianach → Wyłącz kopie na Dysku Google</strong>. Kopie w wybranym folderze mają osobny przełącznik.</li>
+<li>Aby cofnąć zgodę Google, otwórz <a href="https://myaccount.google.com/connections">połączenia z aplikacjami na koncie Google</a>, wybierz AqLogbook i usuń dostęp.</li>
+<li>Aby usunąć istniejące kopie, usuń odpowiednie pliki z Dysku, także z kosza, oraz z pozostałych miejsc zapisu. Wyłączenie funkcji lub cofnięcie zgody pozostawia wcześniej zapisane pliki.</li>
+<li>Wpisy możesz usuwać w dzienniku. Wykluczenie nurkowania ze statystyk zachowuje wpis. Wyczyszczenie danych aplikacji w Androidzie lub jej odinstalowanie usuwa lokalną bazę i ustawienia, w tym identyfikatory kopii. Wcześniej zabezpiecz dane, które chcesz zachować.</li>
+</ol>
+<p>Usunięcie wpisu z telefonu nie zmienia wcześniejszych kopii ani udostępnionych plików. Oryginały zdjęć i filmów przechowywane poza aplikacją usuwa się osobno.</p>
+</section>
+<section id="pl-siec">
+<h2>Kiedy dane trafiają do innych usług</h2>
+<p><strong>Mapy.</strong> Przy pobieraniu map serwer <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap</a> widzi adres IP oraz żądane fragmenty mapy. Pozwalają one określić oglądany obszar.</p>
+<p><strong>Aktualizacje i strona.</strong> Domyślnie przy otwarciu aplikacja sprawdza dostępne wydania w GitHub. Możesz to wyłączyć w <strong>Więcej → O AqLogbook → Sprawdzaj aktualizacje przy otwarciu</strong>. Pobranie aktualizacji wymaga Twojej decyzji. GitHub obsługuje też witrynę Download Center i rejestruje adres IP odwiedzających. Szczegóły opisuje <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">polityka prywatności GitHub</a>.</p>
+<p><strong>Udostępnianie.</strong> Wybrana aplikacja, odbiorca lub dostawca folderu otrzymuje pliki, które zapiszesz lub przekażesz. Sprawdź zawartość eksportu, karty nurkowania i plików diagnostycznych przed wysłaniem. Odnośnik BuyCoffee prowadzi do zewnętrznego serwisu z własnymi zasadami prywatności.</p>
+</section>
+<section id="pl-kontakt">
+<h2>Kontakt w sprawie prywatności</h2>
+<p>Autorem AqLogbook i administratorem danych z korespondencji jest Tomasz „AMIGAnTOMEK” Ciesielski. Napisz na <a href="mailto:amigatomek@gmail.com">amigatomek@gmail.com</a>. Do zgłoszenia zwykle wystarczą opis problemu i wersja aplikacji. Nie przesyłaj haseł, tokenów ani pełnej kopii dziennika.</p>
+<p>Podanie adresu i treści wiadomości jest dobrowolne i potrzebne do udzielenia odpowiedzi. Autor korzysta z Gmaila. Dane przetwarza w celu obsługi zgłoszenia i ewentualnej ochrony roszczeń na podstawie prawnie uzasadnionego interesu (art. 6 ust. 1 lit. f RODO). Przechowuje je przez czas obsługi sprawy, a w razie sporu do czasu jego zakończenia i przedawnienia roszczeń.</p>
+<p>W granicach przewidzianych prawem możesz żądać dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania oraz wnieść sprzeciw. Masz też prawo złożyć skargę do organu nadzorczego, w Polsce do <a href="https://uodo.gov.pl/">Prezesa Urzędu Ochrony Danych Osobowych</a>.</p>
+</section>
+<nav class="more"><a href="./#aqlogbook">← AqLogbook · Download Center</a><a href="aqlogbook-terms.html#pl">Warunki korzystania →</a></nav>
+</div>
+</div>
+</article>
+<article id="en" lang="en">
+<div class="intro">
+<div class="product"><img src="assets/aqlogbook.png?v=3" alt="" width="44" height="44"><span>AqLogbook</span><time datetime="2026-12-29">29 December 2026</time></div>
+<h1>Privacy policy</h1>
+<p>Your dive log is stored on your device. You can use it without a Google account. You choose whether to back it up, where to save copies and who can see your data.</p>
+</div>
+<div class="layout">
+<aside><h2 id="en-toc">On this page</h2>
+<nav aria-labelledby="en-toc">
+<a href="#en-log">On your phone</a>
+<a href="#en-permissions">Android permissions</a>
+<a href="#en-drive">Google Drive</a>
+<a href="#en-deletion">Deleting data</a>
+<a href="#en-network">Network connections</a>
+<a href="#en-contact">Contact and rights</a>
+</nav></aside>
+<div>
+<section id="en-log">
+<h2>What AqLogbook stores</h2>
+<p>AqLogbook keeps the information you enter, import or download from your dive computer in a local database and files. It uses this information to maintain your log, display profiles and maps, calculate statistics and remind you about equipment service.</p>
+<ul>
+<li>The log can contain dates, sites, coordinates, depths, times, samples, events, gas mixtures, equipment details and records from your dive computer.</li>
+<li>Your diver profile, certifications, photos, videos, notes and buddy details depend on what you add. When you import a contact, the app reads the selected person’s available name, phone number, email, address and photo.</li>
+</ul>
+<p>The developer has no remote access to your log. AqLogbook does not upload it to a developer server or include advertising or behavioural analytics tools.</p>
+</section>
+<section id="en-permissions">
+<h2>Why the app requests permissions</h2>
+<p><strong>Bluetooth and nearby devices</strong> let the app find a dive computer and download dives. Older Android versions may also require location permission to scan for devices. Pairing keys are protected using Android Keystore.</p>
+<p><strong>Location</strong> lets you fill in site coordinates on request. <strong>Contacts and files</strong> let you add a buddy, attach media, import and export files and choose a storage location. <strong>Notifications</strong> include equipment service reminders and backup error alerts.</p>
+<p>You can change these permissions in the Android settings for AqLogbook. Denying a permission limits the feature that needs it.</p>
+</section>
+<section id="en-drive">
+<h2>Optional Google Drive backup</h2>
+<p class="note">This feature applies to versions that offer <strong>More → Back up on changes → Enable Google Drive backups</strong>. Version 0.1.11 (build 12) does not include it.</p>
+<p>When you select a Google account and grant access, the app creates a private <strong>AqLogbook</strong> folder in your Google Drive. It uploads a full ZIP backup over HTTPS when you first enable the feature and makes further backups after changes to your log or profile. If the connection drops, the app can retry, including when you next open it.</p>
+<p><strong>The ZIP includes log entries, your profile, buddy details and attached media.</strong> The app does not encrypt the archive itself. Anyone you share it with can read its contents. Backing up to Drive does not give the developer access to your files.</p>
+<p>The <code>drive.file</code> permission covers files the app creates or that you make available to it. It does not grant access to your entire Drive. AqLogbook uses it only for its own folder and backups. It checks account identity, folder sharing status, file and folder IDs, names, dates, sizes and checksums to identify the correct backups and verify uploads.</p>
+<p>Your device stores a Drive account identifier, folder ID, an identifier for this installation’s backup series and the status of the last backup. The app also adds the series identifier to folder and backup metadata. It uses a temporary access token in memory without saving it to its files. Google handles sign-in.</p>
+<p>Google user data is used only to create and manage backups. The developer does not sell it, share it with advertisers or use it for profiling or AI training. AqLogbook’s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. See also <a href="https://policies.google.com/privacy?hl=en">Google’s privacy policy</a>.</p>
+</section>
+<section id="en-deletion">
+<h2>How to stop backups and delete data</h2>
+<p>For backups made after changes, you choose the number of copies to keep. The default is five. Once it verifies a new copy, the app deletes excess automatic backups from this installation in your selected folder and moves older automatic Drive backups to the trash. Manual ZIP archives are retained separately.</p>
+<ol>
+<li>To stop future uploads, choose <strong>More → Back up on changes → Disable Google Drive backups</strong>. Backups in the folder you selected have a separate switch.</li>
+<li>To revoke Google access, open <a href="https://myaccount.google.com/connections">your Google Account connections</a>, select AqLogbook and remove access.</li>
+<li>To remove existing copies, delete the files from Drive, including from the trash, and from any other storage locations. Disabling backups or revoking access leaves existing files in place.</li>
+<li>You can delete entries in the log. Excluding a dive from statistics keeps the record. Clearing app storage in Android or uninstalling the app removes the local database and settings, including backup identifiers. Save anything you want to keep first.</li>
+</ol>
+<p>Deleting an entry on your phone does not alter earlier backups or shared files. Delete original photos and videos stored outside the app separately.</p>
+</section>
+<section id="en-network">
+<h2>When other services receive information</h2>
+<p><strong>Maps.</strong> When you load a map, the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap</a> tile server receives your IP address and requests for map tiles. These can reveal the area you are viewing.</p>
+<p><strong>Updates and website.</strong> By default the app checks GitHub for releases at startup. You can disable this under <strong>More → About AqLogbook → Check for updates at startup</strong>. You decide whether to download an update. GitHub also hosts the Download Center and logs visitors’ IP addresses. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+<p><strong>Sharing.</strong> The app, recipient or storage provider you choose receives the files you save or share. Review exports, dive cards and diagnostic files before sending them. BuyCoffee opens an external service with its own privacy rules.</p>
+</section>
+<section id="en-contact">
+<h2>Privacy questions and requests</h2>
+<p>Tomasz “AMIGAnTOMEK” Ciesielski is the developer of AqLogbook and the controller of personal data in support correspondence. Email <a href="mailto:amigatomek@gmail.com">amigatomek@gmail.com</a>. A description of the issue and the app version will usually suffice. Please keep passwords, access tokens and complete log backups out of support requests.</p>
+<p>Providing your email address and message is voluntary and necessary for a reply. The developer uses Gmail and processes this information to handle requests and protect legal claims on the basis of legitimate interests (Article 6(1)(f) GDPR). Correspondence is kept while handling your request and, in a dispute, until the matter is resolved and the limitation period expires.</p>
+<p>Subject to applicable law, you may request access, correction, erasure or restriction of processing and object to processing. You may lodge a complaint with a supervisory authority, such as the <a href="https://uodo.gov.pl/en">Polish Data Protection Office</a>.</p>
+</section>
+<nav class="more"><a href="./#aqlogbook">← AqLogbook · Download Center</a><a href="aqlogbook-terms.html#en">Terms of use →</a></nav>
+</div>
+</div>
+</article>
+</main>
+<footer><span>© 2026 AMIGAnTOMEK</span><a href="mailto:amigatomek@gmail.com">amigatomek@gmail.com</a></footer>
+<script>
+(()=>{
+ function language(){
+  const target=document.getElementById(location.hash.slice(1));
+  const lang=target?.closest("article")?.lang||(/^pl(-|$)/i.test(navigator.language)?"pl":"en");
+  document.documentElement.lang=lang;
+  document.querySelectorAll("article").forEach(article=>article.hidden=article.lang!==lang);
+  document.querySelectorAll(".languages a").forEach(link=>{
+   if(link.lang===lang)link.setAttribute("aria-current","true");
+   else link.removeAttribute("aria-current");
+  });
+  document.title=document.querySelector("article:not([hidden]) h1").textContent+" · AqLogbook";
+  if(target?.matches("article"))window.scrollTo(0,0);
+  else if(target)target.scrollIntoView();
+ }
+ language();
+ window.addEventListener("hashchange",language);
+})();
+</script>
+</body>
+</html>

@@ -14,6 +14,22 @@
  };
  const lang=document.documentElement.lang;
  const copy=labels[lang]||labels.en;
+ const documents={
+  pl:["Polityka prywatności","Warunki korzystania"],
+  en:["Privacy policy","Terms of use"],
+  de:["Datenschutz","Nutzungsbedingungen"],
+  fr:["Politique de confidentialité","Conditions d’utilisation"],
+  es:["Política de privacidad","Términos de uso"],
+  it:["Informativa sulla privacy","Condizioni d’uso"],
+  pt:["Política de privacidade","Termos de uso"],
+  cs:["Zásady ochrany osobních údajů","Podmínky používání"],
+  sk:["Ochrana osobných údajov","Podmienky používania"],
+  uk:["Політика конфіденційності","Умови використання"]
+ };
+ ["privacy","terms"].forEach((key,i)=>{
+  const link=document.getElementById("aqlogbook-"+key);
+  if(link)link.textContent=(documents[lang]||documents.en)[i];
+ });
  ["line1","line2","browse"].forEach((id,i)=>document.getElementById(id).textContent=copy[i]);
  if(lang==="pl")document.querySelector(".hero p").textContent="Tworzę aplikacje na Androida i Android Auto. W trasie słuchaj radia i sprawdzaj stan DPF, a po nurkowaniu zapisz przebieg zanurzenia.";
  const filters=document.getElementById("filters");
